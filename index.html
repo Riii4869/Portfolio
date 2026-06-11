@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@300;400;500;600&family=Silkscreen&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Doto&display=swap" rel="stylesheet">
+
+<style>
+
+.bg-halftone {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+    background-size: cover;
+    background-position: center;
+    -webkit-mask-image: radial-gradient(circle, black 40%, transparent 60%);
+    mask-image: radial-gradient(
+        circle at center,
+        black 1.5px,
+        transparent 1.5px
+    );
+    mask-size: 3px 3px;
+    mask-repeat: repeat;
+    filter: grayscale(100%) contrast(150%);
+}
+
+.bg-halftone.active {
+    opacity: 0.3;
+}
+
+:root{
+    --bg1:#f6f8fb;
+    --card:#65d9fc;
+    --text:#1c1c1c;
+    --shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+    background:linear-gradient(130deg,var(--bg1),var(--bg2));
+    overflow-x:hidden;
+}
+
+/* star */
+.star{
+    position:fixed;
+    pointer-events:none;
+    font-size:16px;
+    animation:float 1s linear forwards;
+    z-index:9999;
+}
+
+@keyframes float{
+    0%{opacity:1;transform:translateY(0) rotate(0deg);}
+    100%{opacity:0;transform:translateY(-80px) rotate(180deg);}
+}
+
+/* hero */
+.hero{
+    text-align:center;
+    padding-top:80px;
+}
+
+.hero h1{
+    font-family: 'Silkscreen', sans-serif;
+    font-size: 4rem;
+}
+
+.hero p{
+    margin-top:15px;
+    font-size:1.1rem;
+    opacity:.7;
+}
+
+/* collage */
+.collage{
+    position:relative;
+    width:min(1200px,90%);
+    margin:80px auto;
+    min-height:900px;
+}
+
+.photo{
+    position:absolute;
+    width:50%;
+    object-fit:cover;
+    border-radius:10px;
+    box-shadow:var(--shadow);
+    transition:.4s;
+}
+
+.photo:hover{
+    transform:scale(1.05);
+    z-index:100;
+}
+
+.p1{top:0;left:-7%;transform:rotate(-4deg);}
+.p2{top:80px;right:-10%;transform:rotate(5deg);}
+.p3{top:480px;left:1%;transform:rotate(4deg);}
+
+
+.note{
+    top:650px;
+    right:5%;
+    font-size:2rem;
+}
+
+
+/* works */
+.works{
+    width:min(1200px,90%);
+    margin:120px auto;
+}
+
+.section-title{
+    font-family:'Doto', cursive;
+
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:50px;
+}
+
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:40px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:.4s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-10px) rotate(1deg);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+/* ✨ NEW: 展開區 */
+.detail-section{
+    display:none;
+    width:min(1200px,90%);
+    margin:80px auto;
+}
+
+.detail-section.active{
+    display:block;
+}
+
+.detail-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+.detail-grid img{
+    width:100%;
+    border-radius:10px;
+    box-shadow:var(--shadow);
+}
+
+
+/* mobile */
+@media(max-width:768px){
+    .photo{position:relative;width:90%!important;}
+    .collage{display:flex;flex-direction:column;align-items:center;}
+}
+
+.footer{
+    text-align:center;
+    padding:120px 20px 60px;
+    font-family:'Caveat', cursive;
+    font-size:1.5rem;
+    opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <h1>welcome---></h1>
+    <p>TNUA newmei@art 陳又瑄</p>
+</section>
+
+
+<section class="collage">
+
+    <img class="photo p1" src="ph1.jpg">
+    <img class="photo p2" src="ph2.jpg">
+    <img class="photo p3" src="ph3.jpg">
+    
+
+    <div class="doodle star-doodle">★</div>
+    <div class="doodle note">we need vitamin sea!</div>
+
+</section>
+
+<section class="about"></section>
+
+<!-- WORKS -->
+<section class="works">
+
+<h2 class="section-title">Projects</h2>
+
+<div class="grid">
+
+    <div class="card" onclick="openSection('drawing')">
+        <img src="pj1.jpg">
+        <div class="card-content">
+            <h3>電繪作品</h3>
+            
+        </div>
+    </div>
+
+    <div class="card" onclick="openSection('handmade')">
+        <img src="pj2.jpg">
+        <div class="card-content">
+            <h3>手繪作品</h3>
+            
+        </div>
+    </div>
+
+    <div class="card" onclick="openSection('other')">
+        <img src="other.jpg">
+        <div class="card-content">
+            <h3>其他作品</h3>
+          
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- ✨ NEW DETAIL SECTIONS -->
+
+<section id="drawing" class="detail-section">
+   
+    <div class="detail-grid">
+        <img src="art1.jpg">
+        <img src="art2.jpg">
+        <img src="art3.jpg">
+        <img src="art5.jpg">
+        <img src="art7.jpg">
+        <img src="art8.jpg">
+    </div>
+</section>
+
+<section id="handmade" class="detail-section">
+    
+
+    <div class="detail-grid">
+        <img src="hand1.jpg">
+        <img src="hand2.jpg">
+        <img src="hand3.jpg">
+        
+    </div>
+</section>
+
+<section id="other" class="detail-section">
+   
+
+    <div class="detail-grid">
+        <img src="other.jpg">
+        <img src="other2.jpg">
+        <img src="other3.jpg">
+    </div>
+</section>
+
+<footer>
+✦ thanks for visiting ✦
+</footer>
+
+<script>
+
+/* mouse star */
+document.addEventListener('mousemove', (e) => {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.innerHTML = '✦';
+    star.style.left = e.clientX + 'px';
+    star.style.top = e.clientY + 'px';
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 1000);
+});
+
+/* halftone bg */
+const bgLayer = document.createElement('div');
+bgLayer.className = 'bg-halftone';
+document.body.appendChild(bgLayer);
+
+document.querySelectorAll('.photo').forEach(photo => {
+    photo.addEventListener('mouseenter', () => {
+        bgLayer.style.backgroundImage = `url(${photo.src})`;
+        bgLayer.classList.add('active');
+    });
+    photo.addEventListener('mouseleave', () => {
+        bgLayer.classList.remove('active');
+    });
+});
+
+/* ✨ NEW: 展開作品 */
+function openSection(id){
+
+    document.querySelectorAll('.detail-section')
+        .forEach(sec => sec.classList.remove('active'));
+
+    const target = document.getElementById(id);
+    if(target){
+        target.classList.add('active');
+        window.scrollTo({
+            top: target.offsetTop - 50,
+            behavior: 'smooth'
+        });
+    }
+}
+/* ✨ NEW: 點空白處收回展開 */
+document.addEventListener('click', (e) => {
+
+    const isCard = e.target.closest('.card');
+    const isDetail = e.target.closest('.detail-section');
+
+    // 如果點的是卡片 or 展開區內部 → 不關閉
+    if (isCard || isDetail) return;
+
+    // 點到空白 → 全部收起
+    document.querySelectorAll('.detail-section')
+        .forEach(sec => sec.classList.remove('active'));
+
+        
+        
+});
+
+
+</script>
+
+
+</body>
+</html>
